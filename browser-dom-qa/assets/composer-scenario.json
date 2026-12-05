@@ -1,0 +1,198 @@
+{
+  "name": "composer-chips-and-tabs",
+  "baseUrl": "http://localhost:5173",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timeoutMs": 10000,
+  "failOnConsoleErrors": true,
+  "failOnPageErrors": true,
+  "failOnFailedRequests": false,
+  "failOnHttpErrors": false,
+  "ignoreConsolePatterns": [
+    "favicon.ico"
+  ],
+  "ignoreRequestPatterns": [
+    "/favicon.ico"
+  ],
+  "steps": [
+    {
+      "action": "goto",
+      "url": "/"
+    },
+    {
+      "action": "click",
+      "testId": "composer-input"
+    },
+    {
+      "action": "type",
+      "text": "hello @"
+    },
+    {
+      "action": "expectVisible",
+      "testId": "mention-picker"
+    },
+    {
+      "action": "expectSingleActive",
+      "selector": "[data-testid=\"mention-option\"][data-active=\"true\"]"
+    },
+    {
+      "action": "expectCount",
+      "selector": "[data-testid=\"mention-option\"][aria-selected=\"true\"]",
+      "equals": 1
+    },
+    {
+      "action": "screenshot",
+      "name": "01-picker-open"
+    },
+    {
+      "action": "press",
+      "key": "ArrowDown"
+    },
+    {
+      "action": "press",
+      "key": "Enter"
+    },
+    {
+      "action": "expectCount",
+      "testId": "composer-chip",
+      "equals": 1
+    },
+    {
+      "action": "expectCount",
+      "selector": "[data-testid=\"composer-chip\"] [data-testid=\"chip-remove\"]",
+      "equals": 1
+    },
+    {
+      "action": "expectAttribute",
+      "testId": "chip-remove",
+      "name": "aria-label",
+      "contains": "Remove"
+    },
+    {
+      "action": "expectAttribute",
+      "testId": "composer-chip",
+      "name": "data-chip-kind",
+      "equals": "mention"
+    },
+    {
+      "action": "expectInputValueNotContains",
+      "testId": "composer-input",
+      "text": "@"
+    },
+    {
+      "action": "expectNoRawTokenInInput",
+      "testId": "composer-input",
+      "tokens": [
+        "@"
+      ]
+    },
+    {
+      "action": "screenshot",
+      "name": "02-mention-chip"
+    },
+    {
+      "action": "click",
+      "testId": "chip-remove"
+    },
+    {
+      "action": "expectCount",
+      "testId": "composer-chip",
+      "equals": 0
+    },
+    {
+      "action": "type",
+      "testId": "composer-input",
+      "text": "/"
+    },
+    {
+      "action": "expectVisible",
+      "testId": "command-picker"
+    },
+    {
+      "action": "press",
+      "key": "Enter"
+    },
+    {
+      "action": "expectAttribute",
+      "testId": "composer-chip",
+      "name": "data-chip-kind",
+      "equals": "command"
+    },
+    {
+      "action": "expectCount",
+      "selector": "[data-testid=\"composer-chip\"] [data-testid=\"chip-remove\"]",
+      "equals": 1
+    },
+    {
+      "action": "expectInputValueNotContains",
+      "testId": "composer-input",
+      "text": "/"
+    },
+    {
+      "action": "screenshot",
+      "name": "03-command-chip"
+    },
+    {
+      "action": "fill",
+      "testId": "composer-input",
+      "text": ""
+    },
+    {
+      "action": "press",
+      "testId": "composer-input",
+      "key": "Backspace"
+    },
+    {
+      "action": "expectCount",
+      "testId": "composer-chip",
+      "equals": 0
+    },
+    {
+      "action": "click",
+      "testId": "right-tab-files"
+    },
+    {
+      "action": "expectVisible",
+      "testId": "right-panel-files"
+    },
+    {
+      "action": "expectHidden",
+      "testId": "right-panel-terminal"
+    },
+    {
+      "action": "expectSingleActive",
+      "selector": "[data-testid^=\"right-tab\"][data-active=\"true\"]"
+    },
+    {
+      "action": "expectTextCount",
+      "text": "Files",
+      "equals": 1
+    },
+    {
+      "action": "screenshot",
+      "name": "04-tab-files"
+    },
+    {
+      "action": "click",
+      "testId": "right-tab-terminal"
+    },
+    {
+      "action": "expectVisible",
+      "testId": "right-panel-terminal"
+    },
+    {
+      "action": "expectHidden",
+      "testId": "right-panel-files"
+    },
+    {
+      "action": "expectSingleActive",
+      "selector": "[data-testid^=\"right-tab\"][data-active=\"true\"]"
+    },
+    {
+      "action": "screenshot",
+      "name": "05-tab-terminal"
+    }
+  ]
+}

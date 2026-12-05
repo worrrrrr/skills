@@ -1,0 +1,94 @@
+{
+  "_note": "Illustrative paths. Replace with artifacts produced after the last code change, open every PNG, then run build-evidence.mjs.",
+  "task": "Composer mention chips and right-panel tabs",
+  "ui": true,
+  "status": "pass",
+  "since": "2026-12-05T10:00:00.000Z",
+  "checks": [
+    {
+      "name": "Mention picker opens with one active row",
+      "command": "node dom-qa-run.mjs --scenario qa/composer.json",
+      "expected": "picker visible, active count = 1",
+      "actual": "visible, active count = 1",
+      "status": "pass",
+      "evidence": "qa/results.json#step-5"
+    },
+    {
+      "name": "Enter creates a mention chip",
+      "command": "[data-testid=composer-chip]",
+      "expected": "count = 1, kind = mention",
+      "actual": "count = 1, kind = mention",
+      "status": "pass",
+      "evidence": "qa/results.json#step-9"
+    },
+    {
+      "name": "Every chip has a real remove button",
+      "command": "[data-testid=composer-chip] [data-testid=chip-remove]",
+      "expected": "one remove button per chip",
+      "actual": "1 button for 1 chip",
+      "status": "pass",
+      "evidence": "qa/results.json#step-10"
+    },
+    {
+      "name": "Textarea has no raw token",
+      "command": "inputValue(composer-input)",
+      "expected": "no @",
+      "actual": "hello ",
+      "status": "pass",
+      "evidence": "qa/results.json#step-11"
+    },
+    {
+      "name": "Remove button deletes the chip",
+      "command": "click [data-testid=chip-remove]",
+      "expected": "composer-chip count = 0",
+      "actual": "count = 0",
+      "status": "pass",
+      "evidence": "qa/results.json#step-14"
+    },
+    {
+      "name": "Backspace removes the last chip",
+      "command": "press Backspace on empty composer",
+      "expected": "composer-chip count = 0",
+      "actual": "count = 0, focus restored",
+      "status": "pass",
+      "evidence": "qa/results.json#step-22"
+    },
+    {
+      "name": "Right tab swaps live content",
+      "command": "click [data-testid=right-tab-files]",
+      "expected": "files visible, terminal hidden, one active tab",
+      "actual": "visible/hidden, active count = 1",
+      "status": "pass",
+      "evidence": "qa/results.json#step-26"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "qa/01-picker-open.png",
+      "caption": "Mention picker with exactly one active row",
+      "inspected": true,
+      "defects": []
+    },
+    {
+      "path": "qa/02-mention-chip.png",
+      "caption": "Mention chip with visible remove button",
+      "inspected": true,
+      "defects": []
+    },
+    {
+      "path": "qa/03-command-chip.png",
+      "caption": "Command chip created from the slash picker",
+      "inspected": true,
+      "defects": []
+    },
+    {
+      "path": "qa/04-tab-files.png",
+      "caption": "Files panel after switching tabs",
+      "inspected": true,
+      "defects": []
+    }
+  ],
+  "residualRisks": [
+    "Mobile viewport not part of this run; verify at 390px before shipping."
+  ]
+}

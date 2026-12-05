@@ -1,0 +1,259 @@
+{
+  "schema": "atomic-plan/v1",
+  "feature": "Composer mention chips with removable DOM tokens",
+  "createdAt": "2026-12-05T00:00:00.000Z",
+  "invariants": [
+    "The textarea never contains raw @mention text after a chip is inserted.",
+    "Exactly one picker option is active at any moment.",
+    "Removing a chip does not erase the free-text draft."
+  ],
+  "testIds": [
+    {
+      "id": "composer-input",
+      "element": "textarea",
+      "behaviors": [
+        "B1",
+        "B2"
+      ]
+    },
+    {
+      "id": "mention-picker",
+      "element": "listbox",
+      "behaviors": [
+        "B1"
+      ]
+    },
+    {
+      "id": "mention-option",
+      "element": "option row",
+      "behaviors": [
+        "B1"
+      ]
+    },
+    {
+      "id": "composer-chip",
+      "element": "chip node",
+      "behaviors": [
+        "B2"
+      ]
+    },
+    {
+      "id": "chip-remove",
+      "element": "button",
+      "behaviors": [
+        "B2"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "Add RED test for @ opening the mention picker",
+      "kind": "test",
+      "behavior": "B1",
+      "outcome": "Typing @ in the composer shows a picker with one active option.",
+      "files": [
+        "tests/composer.spec.ts"
+      ],
+      "testIds": [
+        "composer-input",
+        "mention-picker",
+        "mention-option"
+      ],
+      "test": {
+        "file": "tests/composer.spec.ts",
+        "name": "typing @ opens the mention picker with exactly one active option",
+        "command": "bun test tests/composer.spec.ts"
+      },
+      "verify": "bun test tests/composer.spec.ts",
+      "acceptance": [
+        "The test fails because the picker is missing, not because of a syntax error.",
+        "The failure output is saved as RED evidence."
+      ],
+      "dependsOn": [],
+      "estimateMinutes": 8,
+      "status": "pending"
+    },
+    {
+      "id": "T02",
+      "title": "Render the mention picker with a single active index",
+      "kind": "implement",
+      "behavior": "B1",
+      "outcome": "The picker appears with exactly one option marked active.",
+      "files": [
+        "src/lib/components/Composer.svelte",
+        "src/lib/mentions.ts"
+      ],
+      "testIds": [
+        "mention-picker",
+        "mention-option"
+      ],
+      "test": {
+        "file": "tests/composer.spec.ts",
+        "name": "typing @ opens the mention picker with exactly one active option",
+        "command": "bun test tests/composer.spec.ts"
+      },
+      "verify": "bun test tests/composer.spec.ts",
+      "acceptance": [
+        "[data-testid=mention-option][data-active=true] count equals 1.",
+        "Escape closes the picker without inserting text."
+      ],
+      "dependsOn": [
+        "T01"
+      ],
+      "estimateMinutes": 12,
+      "status": "pending"
+    },
+    {
+      "id": "T03",
+      "title": "Add RED test for Enter inserting a removable chip",
+      "kind": "test",
+      "behavior": "B2",
+      "outcome": "Selecting a mention creates a chip element and cleans the textarea.",
+      "files": [
+        "tests/composer.spec.ts"
+      ],
+      "testIds": [
+        "composer-input",
+        "composer-chip",
+        "chip-remove"
+      ],
+      "test": {
+        "file": "tests/composer.spec.ts",
+        "name": "Enter converts the selected mention into a chip and removes the @ trigger",
+        "command": "bun test tests/composer.spec.ts"
+      },
+      "verify": "bun test tests/composer.spec.ts",
+      "acceptance": [
+        "The test fails before the chip component exists.",
+        "The failure names the missing composer-chip testid."
+      ],
+      "dependsOn": [
+        "T02"
+      ],
+      "estimateMinutes": 8,
+      "status": "pending"
+    },
+    {
+      "id": "T04",
+      "title": "Render token state as a removable chip",
+      "kind": "implement",
+      "behavior": "B2",
+      "outcome": "The selected mention becomes a DOM chip with a working remove button.",
+      "files": [
+        "src/lib/components/Composer.svelte",
+        "src/lib/components/Chip.svelte",
+        "src/lib/composerTokens.ts"
+      ],
+      "testIds": [
+        "composer-input",
+        "composer-chip",
+        "chip-remove"
+      ],
+      "test": {
+        "file": "tests/composer.spec.ts",
+        "name": "Enter converts the selected mention into a chip and removes the @ trigger",
+        "command": "bun test tests/composer.spec.ts"
+      },
+      "verify": "bun test tests/composer.spec.ts",
+      "acceptance": [
+        "[data-testid=composer-chip] count is 1 after Enter.",
+        "[data-testid=composer-input] value does not contain @.",
+        "Clicking [data-testid=chip-remove] removes the chip and leaves the draft untouched."
+      ],
+      "dependsOn": [
+        "T03"
+      ],
+      "estimateMinutes": 15,
+      "status": "pending"
+    },
+    {
+      "id": "T05",
+      "title": "Add RED test for Backspace removing the last chip",
+      "kind": "test",
+      "behavior": "B2",
+      "outcome": "Backspace on an empty draft removes the final chip and returns focus to the input.",
+      "files": [
+        "tests/composer.spec.ts"
+      ],
+      "testIds": [
+        "composer-chip",
+        "composer-input"
+      ],
+      "test": {
+        "file": "tests/composer.spec.ts",
+        "name": "Backspace on an empty draft removes the last chip and focuses the input",
+        "command": "bun test tests/composer.spec.ts"
+      },
+      "verify": "bun test tests/composer.spec.ts",
+      "acceptance": [
+        "The test fails before the keyboard handler exists.",
+        "The test asserts both chip count and focus location."
+      ],
+      "dependsOn": [
+        "T04"
+      ],
+      "estimateMinutes": 7,
+      "status": "pending"
+    },
+    {
+      "id": "T06",
+      "title": "Remove the last chip from the keyboard",
+      "kind": "implement",
+      "behavior": "B2",
+      "outcome": "Users can delete the last token from the keyboard without touching the mouse.",
+      "files": [
+        "src/lib/components/Composer.svelte"
+      ],
+      "testIds": [
+        "composer-chip",
+        "composer-input"
+      ],
+      "test": {
+        "file": "tests/composer.spec.ts",
+        "name": "Backspace on an empty draft removes the last chip and focuses the input",
+        "command": "bun test tests/composer.spec.ts"
+      },
+      "verify": "bun test tests/composer.spec.ts",
+      "acceptance": [
+        "Chip count drops by one on Backspace when draft is empty.",
+        "document.activeElement is the composer textarea after removal."
+      ],
+      "dependsOn": [
+        "T05"
+      ],
+      "estimateMinutes": 10,
+      "status": "pending"
+    },
+    {
+      "id": "T07",
+      "title": "Verify the full composer slice in unit tests",
+      "kind": "verify",
+      "behavior": "B2",
+      "outcome": "All composer unit tests pass together with no skipped cases.",
+      "files": [
+        "tests/composer.spec.ts"
+      ],
+      "testIds": [
+        "composer-input",
+        "composer-chip",
+        "chip-remove"
+      ],
+      "test": {
+        "file": "tests/composer.spec.ts",
+        "name": "composer mention chip suite passes without skipped tests",
+        "command": "bun test tests/composer.spec.ts"
+      },
+      "verify": "bun test tests/composer.spec.ts",
+      "acceptance": [
+        "Exit code is 0.",
+        "Output reports 0 skipped and 0 todo tests."
+      ],
+      "dependsOn": [
+        "T06"
+      ],
+      "estimateMinutes": 5,
+      "status": "pending"
+    }
+  ]
+}
