@@ -1,0 +1,11 @@
+{
+  "name": "skill-lint",
+  "description": "Zero-dependency linter for skill and plugin repositories with red/yellow diagnostics and concrete fixes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "worrrrrr"
+  },
+  "skills": [
+    "./skills/skill-lint"
+  ]
+}

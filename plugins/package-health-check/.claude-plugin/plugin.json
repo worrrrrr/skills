@@ -1,0 +1,11 @@
+{
+  "name": "package-health-check",
+  "description": "Check packages for outdated, major-gap, and deprecated dependencies with red/yellow/green findings and modern upgrade guidance.",
+  "version": "1.0.0",
+  "author": {
+    "name": "worrrrrr"
+  },
+  "skills": [
+    "./skills/package-health-check"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "wor-lint",
+  "displayName": "Wor Lint (Skills + Packages)",
+  "description": "VS Code diagnostics for skill/plugin repos and outdated npm packages: red errors, yellow warnings, and the new way to fix them.",
+  "version": "1.0.0",
+  "publisher": "worrrrrr",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "worLint.run",
+        "title": "Wor Lint: Check Skills and Packages"
+      }
+    ],
+    "configuration": {
+      "title": "Wor Lint",
+      "properties": {
+        "worLint.checkSkills": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run the skill/plugin linter and show diagnostics in the Problems panel."
+        },
+        "worLint.checkPackages": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run the package health checker on package.json and show red/yellow diagnostics."
+        }
+      }
+    }
+  }
+}

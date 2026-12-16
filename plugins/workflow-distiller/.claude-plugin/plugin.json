@@ -1,0 +1,11 @@
+{
+  "name": "workflow-distiller",
+  "description": "Distill successful workflows, user corrections, input/output shapes, and project-specific rules from the current conversation into a reusable SKILL.md draft.",
+  "version": "1.0.0",
+  "author": {
+    "name": "worrrrrr"
+  },
+  "skills": [
+    "./skills/workflow-distiller"
+  ]
+}

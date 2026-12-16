@@ -1,0 +1,11 @@
+{
+  "name": "production-execution-protocol",
+  "description": "Plan and execute production deployments, releases, go-lives, and migrations safely with pre-flight checks, staged rollout, rollback readiness, and post-deploy verification.",
+  "version": "1.0.0",
+  "author": {
+    "name": "worrrrrr"
+  },
+  "skills": [
+    "./skills/production-execution-protocol"
+  ]
+}
