@@ -1,0 +1,39 @@
+name: Validate skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.20"
+      - name: Validate plugin manifests
+        run: |
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const root = process.cwd();
+          const marketplace = JSON.parse(fs.readFileSync(path.join(root, ".claude-plugin/marketplace.json"), "utf8"));
+          const pluginRoot = marketplace.metadata?.pluginRoot ?? "";
+          for (const plugin of marketplace.plugins ?? []) {
+            const base = path.resolve(root, pluginRoot, plugin.source);
+            const manifest = JSON.parse(fs.readFileSync(path.join(base, ".claude-plugin/plugin.json"), "utf8"));
+            if (manifest.name !== plugin.name) throw new Error(`plugin name mismatch: ${plugin.name}`);
+            for (const skillPath of plugin.skills ?? []) {
+              const skillDir = path.resolve(base, skillPath);
+              const skillMd = path.join(skillDir, "SKILL.md");
+              if (!fs.existsSync(skillMd)) throw new Error(`missing SKILL.md: ${skillMd}`);
+              const raw = fs.readFileSync(skillMd, "utf8");
+              if (!/^---\r?\n[\s\S]*?\bname\s*:/.test(raw)) throw new Error(`missing frontmatter name: ${skillMd}`);
+            }
+          }
+          console.log("Plugin manifests OK");
+          NODE
+      - name: Discover skills with npx skills
+        run: npx --yes skills add . --list --no-telemetry

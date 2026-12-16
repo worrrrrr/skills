@@ -1,0 +1,36 @@
+{
+  "name": "worrrrrr-skills",
+  "owner": {
+    "name": "worrrrrr"
+  },
+  "metadata": {
+    "description": "Personal agent skills packaged as Claude Code compatible plugins, installable with npx skills.",
+    "pluginRoot": "./plugins"
+  },
+  "plugins": [
+    {
+      "name": "core",
+      "source": "./core",
+      "description": "Distill any topic, project, or webpage into its core value, concept, why/what/how, and where to focus, with reusable sample storage.",
+      "version": "1.0.0",
+      "author": {
+        "name": "worrrrrr"
+      },
+      "skills": [
+        "./skills/core"
+      ]
+    },
+    {
+      "name": "skill-creator",
+      "source": "./skill-creator",
+      "description": "Create, test, evaluate, and iteratively refine reusable agent skills from intent, workflows, or drafts.",
+      "version": "1.0.0",
+      "author": {
+        "name": "worrrrrr"
+      },
+      "skills": [
+        "./skills/skill-creator"
+      ]
+    }
+  ]
+}

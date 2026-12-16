@@ -1,0 +1,11 @@
+{
+  "name": "skill-creator",
+  "description": "Create, test, evaluate, and iteratively refine reusable agent skills from intent, workflows, or drafts.",
+  "version": "1.0.0",
+  "author": {
+    "name": "worrrrrr"
+  },
+  "skills": [
+    "./skills/skill-creator"
+  ]
+}
