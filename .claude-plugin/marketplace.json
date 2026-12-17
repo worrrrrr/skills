@@ -17,7 +17,7 @@
         "name": "worrrrrr"
       },
       "skills": [
-        "./skills/core"
+        "./"
       ]
     },
     {
@@ -29,7 +29,7 @@
         "name": "worrrrrr"
       },
       "skills": [
-        "./skills/skill-creator"
+        "./"
       ]
     },
     {
@@ -41,7 +41,7 @@
         "name": "worrrrrr"
       },
       "skills": [
-        "./skills/production-execution-protocol"
+        "./"
       ]
     },
     {
@@ -53,7 +53,7 @@
         "name": "worrrrrr"
       },
       "skills": [
-        "./skills/workflow-distiller"
+        "./"
       ]
     },
     {
@@ -65,7 +65,7 @@
         "name": "worrrrrr"
       },
       "skills": [
-        "./skills/skill-router"
+        "./"
       ]
     },
     {
@@ -77,7 +77,7 @@
         "name": "worrrrrr"
       },
       "skills": [
-        "./skills/skill-lint"
+        "./"
       ]
     },
     {
@@ -89,7 +89,47 @@
         "name": "worrrrrr"
       },
       "skills": [
-        "./skills/package-health-check"
+        "./"
+      ]
+    },
+    {
+      "name": "ux-ui",
+      "source": "./ux-ui",
+      "description": "Full UX/UI design, build, and audit package for SvelteKit apps: semantic HTML, accessibility, tokens, Svelte patterns, typography, layout, motion, and anti-AI-slop catalog.",
+      "version": "2.0.0",
+      "author": {
+        "name": "worrrrrr"
+      },
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "astro",
+      "source": "./astro",
+      "description": "Astrology & self-reflection package: BaZi, Vedic/Jyotish, Western natal chart, and Human Design calculators (offline scripts) plus a combined 4-system reading skill, with Thai-English interpretation references and report templates.",
+      "version": "1.0.0",
+      "author": {
+        "name": "worrrrrr"
+      },
+      "skills": [
+        "./skills/astro-reading",
+        "./skills/bazi",
+        "./skills/vedic-astrology",
+        "./skills/western-astrology",
+        "./skills/human-design"
+      ]
+    },
+    {
+      "name": "prompt-tools",
+      "source": "./prompt-tools",
+      "description": "Intent-first prompt builder: 6-step workflow (intent, requirements/constraints, neutral gap filling, ambiguity/conflict detection, drafting, intent-fidelity verification) with a prompt checker script and Thai-English references.",
+      "version": "1.1.0",
+      "author": {
+        "name": "worrrrrr"
+      },
+      "skills": [
+        "./"
       ]
     }
   ]

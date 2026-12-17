@@ -4,8 +4,5 @@
   "version": "1.0.0",
   "author": {
     "name": "worrrrrr"
-  },
-  "skills": [
-    "./skills/package-health-check"
-  ]
+  }
 }

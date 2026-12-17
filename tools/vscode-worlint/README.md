@@ -2,8 +2,8 @@
 
 Shows red and yellow squiggles in VS Code for:
 
-- **Skill/plugin repo files**: `.claude-plugin/marketplace.json`, `plugin.json`, `SKILL.md` using `plugins/skill-lint/skills/skill-lint/scripts/lint-skills.mjs`
-- **package.json**: outdated, major-gap, and deprecated packages using `plugins/package-health-check/skills/package-health-check/scripts/check-packages.mjs`
+- **Skill/plugin repo files**: `.claude-plugin/marketplace.json`, `plugin.json`, `SKILL.md` using `plugins/skill-lint/scripts/lint-skills.mjs`
+- **package.json**: outdated, major-gap, and deprecated packages using `plugins/package-health-check/scripts/check-packages.mjs`
 
 Each diagnostic includes the **New way** suggestion (how to rewrite/fix/upgrade).
 

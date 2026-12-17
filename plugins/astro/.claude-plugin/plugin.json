@@ -1,0 +1,15 @@
+{
+  "name": "astro",
+  "description": "Astrology & self-reflection package: BaZi (Four Pillars), Vedic/Jyotish, Western natal chart, Human Design bodygraph calculators (offline scripts) plus a combined 4-system reading skill, with Thai-English interpretation references and report templates.",
+  "version": "1.0.0",
+  "author": {
+    "name": "worrrrrr"
+  },
+  "skills": [
+    "./skills/astro-reading",
+    "./skills/bazi",
+    "./skills/vedic-astrology",
+    "./skills/western-astrology",
+    "./skills/human-design"
+  ]
+}

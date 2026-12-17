@@ -1,0 +1,8 @@
+{
+  "name": "ux-ui",
+  "description": "Full UX/UI design, build, and audit package for SvelteKit apps: semantic HTML, accessibility, tokens, Svelte patterns, typography, layout, motion, and anti-AI-slop catalog.",
+  "version": "2.0.0",
+  "author": {
+    "name": "worrrrrr"
+  }
+}

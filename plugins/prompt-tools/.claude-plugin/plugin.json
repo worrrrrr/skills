@@ -1,0 +1,8 @@
+{
+  "name": "prompt-tools",
+  "description": "Intent-first prompt builder: turn rough requests into ready-to-use prompts through a 6-step workflow (intent, goals/requirements/constraints, neutral gap filling, ambiguity & conflict detection, prompt drafting, intent-fidelity verification) with a zero-dependency prompt checker script and Thai-English references.",
+  "version": "1.1.0",
+  "author": {
+    "name": "worrrrrr"
+  }
+}
