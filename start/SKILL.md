@@ -152,13 +152,11 @@ Check versions with the package manager before pinning; assets are snapshots.
 
 Read the relevant file or section on demand — do not load everything.
 
-- `assets/svelte.md` — complete working sample of a SvelteKit + Tailwind v4 +
-  Bun landing page: `package.json`, `tsconfig.json`, `vite.config.ts`,
-  `app.html`, `app.css`, `bun:sqlite` database module, health/waitlist API
-  routes, form actions, and all Svelte components.
-- `assets/SvelteKit landing page with Bun.json` — research summary and
+- `assets/SvelteKit landing page with Bun.json` - research summary and
   generated code for SvelteKit, Svelte 5 runes, Tailwind v4, Bun, Rust crates,
-  and verified `@lucide/svelte` icon names.
+  and verified `@lucide/svelte` icon names (includes a complete landing page
+  sample: `package.json`, configs, `bun:sqlite` module, API routes, and
+  Svelte components).
 - `assets/Rattle project build.json` — research on Svelte 5, SvelteKit,
   Tailwind v4, Bun, Rust/WASM crates (`logos`, `chumsky`, `rowan`, `ariadne`,
   `miette`, `wasm-bindgen`), verified icons, plus a full Rattle playground
