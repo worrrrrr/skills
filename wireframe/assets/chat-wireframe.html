@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chat workspace wireframe — with header vs headerless</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f8;
+      --surface-2: #f1f2f5;
+      --border: #dfe2e8;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --danger: #dc2626;
+      --ok: #16a34a;
+      --radius: 10px;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eff1f5; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .page-head { max-width: 1160px; margin: 0 auto; padding: 26px 20px 6px; }
+    .page-head h1 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.01em; }
+    .page-head p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; max-width: 860px; }
+    .page-head a { color: var(--accent); }
+    .demo {
+      max-width: 1160px; margin: 18px auto 28px; background: #fff;
+      border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+    }
+    .demo-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px 16px; padding: 13px 18px; border-bottom: 1px solid var(--border);
+    }
+    .demo-head h2 { margin: 0; font-size: 14px; }
+    .demo-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .probe {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px; color: #374151; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px;
+      white-space: nowrap;
+    }
+    .frame { padding: 18px; background: #e9ecf1; overflow-x: auto; }
+    .app {
+      width: 1120px; height: 640px; margin: 0 auto; background: var(--bg);
+      border: 1px solid #cfd4dd; border-radius: 12px; overflow: hidden;
+      font-size: 13px; line-height: 1.4; display: flex; flex-direction: column;
+    }
+    .icon-btn {
+      width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center;
+      border: 1px solid transparent; border-radius: 8px; background: transparent;
+      color: #374151;
+    }
+    .icon-btn:hover { background: var(--surface-2); color: var(--text); }
+    .icon-btn:focus-visible, .btn:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; font-size: 12px; white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface); }
+    .btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn--primary:hover { background: #4338ca; }
+    .btn--ghost { border-color: transparent; background: transparent; }
+    .btn--sm { height: 26px; padding: 0 8px; font-size: 11.5px; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .search {
+      display: flex; align-items: center; gap: 6px; width: 100%;
+      height: 32px; padding: 0 10px; border: 1px solid var(--border);
+      border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 12px;
+    }
+    .search kbd {
+      margin-left: auto; font: inherit; font-size: 10.5px; color: var(--muted);
+      border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; background: #fff;
+    }
+    .avatar {
+      width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%;
+      background: #d1d5db; display: grid; place-items: center; font-size: 11px; font-weight: 600;
+    }
+    .pill {
+      display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
+      border-radius: 999px; background: var(--accent-soft); color: #3730a3;
+      font-size: 11px; font-weight: 600;
+    }
+
+    /* ---------- Variant A: global header ---------- */
+    .topbar {
+      flex: 0 0 48px; height: 48px; display: grid;
+      grid-template-columns: auto 1fr auto; align-items: center; gap: 8px;
+      padding: 0 8px; border-bottom: 1px solid var(--border); background: #fff;
+    }
+    .topbar-title { font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+    .topbar-search { justify-self: center; width: min(360px, 100%); }
+    .topbar-right { display: flex; align-items: center; gap: 4px; justify-self: end; }
+    .app--header .workspace {
+      flex: 1; min-height: 0; display: grid;
+      grid-template-columns: var(--left, 260px) minmax(0, 1fr) var(--right, 280px);
+    }
+    .app--header[data-left="closed"] { --left: 0px; }
+    .app--header[data-right="closed"] { --right: 0px; }
+    .app--header[data-left="closed"] .col-left,
+    .app--header[data-right="closed"] .col-right { display: none; }
+
+    /* ---------- Variant B: headerless + fixed edge rails ---------- */
+    .app--rails {
+      display: grid;
+      grid-template-columns: var(--left, 264px) minmax(0, 1fr) var(--right, 284px);
+    }
+    .app--rails[data-left="closed"] { --left: 48px; }
+    .app--rails[data-right="closed"] { --right: 48px; }
+
+    /* ---------- Shared columns ---------- */
+    .col {
+      min-width: 0; min-height: 0; overflow: hidden; display: flex;
+      flex-direction: column; background: #fff;
+    }
+    .col-left { background: #fafafa; border-right: 1px solid var(--border); padding: 10px 6px; }
+    .col-right { background: #fafafa; border-left: 1px solid var(--border); padding: 10px 6px; }
+    .col-main { background: #fff; }
+    .hide-collapsed { min-width: 0; }
+    .app[data-left="closed"] .col-left .hide-collapsed { display: none; }
+    .app[data-right="closed"] .col-right .hide-collapsed { display: none; }
+    .app--header[data-left="closed"] .col-left .always { display: none; }
+    .app--header[data-right="closed"] .col-right .always { display: none; }
+
+    .rail-head { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+    .rail-head--right { justify-content: flex-end; }
+    .rail-head--right .rail-title { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .rail-title { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .side-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; margin-top: 10px; overflow: hidden; }
+    .section-label {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); padding: 0 4px;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 7px; padding: 6px 8px; border-radius: 8px;
+      border: 0; background: transparent; text-align: left; font-size: 12.5px; width: 100%;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .nav-item:hover { background: var(--surface-2); }
+    .nav-item.is-active { background: var(--accent-soft); color: #3730a3; font-weight: 600; }
+    .nav-sub { padding: 1px 8px 3px 27px; font-size: 11px; color: var(--muted); }
+    .side-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border); }
+
+    .thread { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .thread-head {
+      flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px 4px; min-height: 40px;
+    }
+    .thread-title { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .thread-meta { padding: 0 14px 8px; font-size: 11.5px; color: var(--muted); }
+    .messages { flex: 1; min-height: 0; overflow: auto; padding: 6px 16px 14px; display: flex; flex-direction: column; gap: 12px; }
+    .msg { max-width: 82%; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: #fff; }
+    .msg--user { align-self: flex-end; background: var(--accent-soft); border-color: #dfe3ff; }
+    .msg--assistant { align-self: flex-start; background: var(--surface); }
+    .msg-meta { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .msg-actions { margin-left: auto; display: flex; gap: 4px; }
+    .msg-body { font-size: 12.5px; line-height: 1.5; }
+    .cursor { display: inline-block; width: 7px; height: 13px; background: var(--text); vertical-align: -2px; margin-left: 2px; }
+    .composer-wrap { flex: 0 0 auto; padding: 10px 14px 12px; border-top: 1px solid var(--border); background: #fff; }
+    .composer {
+      border: 1px solid #cfd4dd; border-radius: 12px; padding: 8px 10px 7px;
+      background: #fff; display: flex; flex-direction: column; gap: 7px;
+    }
+    .composer-hint { font-size: 12px; color: var(--muted); }
+    .composer-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .composer-row .spacer { flex: 1; }
+    .chip { height: 25px; padding: 0 8px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); font-size: 11.5px; color: #374151; }
+
+    .inspector-body { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+    .field-label { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+    .field-value { font-size: 12.5px; }
+    .prompt-box { border: 1px solid var(--border); border-radius: 8px; background: #fff; padding: 7px 8px; font-size: 12px; color: #374151; }
+    .check-list { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 12px; color: #374151; }
+    .check-list label { display: inline-flex; align-items: center; gap: 5px; }
+    .divider { height: 1px; background: var(--border); margin: 2px 0; }
+
+    .hint-note {
+      max-width: 1160px; margin: 0 auto 36px; padding: 0 20px; color: var(--muted);
+      font-size: 12px; line-height: 1.6;
+    }
+    .hint-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px; background: #e5e7eb; border-radius: 4px; padding: 1px 5px;
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 10px 18px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="page-head">
+    <h1>Chat workspace wireframe — interactive</h1>
+    <p>
+      คลิกปุ่ม <strong>PanelLeft</strong> และ <strong>PanelRight</strong> เพื่อยุบ/ขยาย panel
+      สังเกตตัวเลขในแถบ probe ด้านบน: พิกัด x, y ของปุ่มต้องเท่าเดิม (Δ0,0) ทุกครั้ง
+      — ทั้งแบบ <a href="#with-header">มี global header</a> และ <a href="#headerless">ไม่มี header (fixed rails)</a>
+    </p>
+  </header>
+
+  <!-- ============ A. WITH GLOBAL HEADER ============ -->
+  <section id="with-header" class="demo" aria-labelledby="title-a">
+    <div class="demo-head">
+      <div>
+        <h2 id="title-a">A. With global header</h2>
+        <p>PanelLeft อยู่ซ้ายสุดของ top bar · PanelRight อยู่ขวาสุดของ top bar</p>
+      </div>
+      <div class="probe" id="probe-a" aria-live="polite">measuring…</div>
+    </div>
+    <div class="frame">
+      <div class="app app--header" id="app-a" data-left="open" data-right="open">
+        <header class="topbar">
+          <div class="row">
+            <button class="icon-btn" type="button" data-toggle="left" aria-label="Toggle left sidebar" aria-controls="a-left" aria-expanded="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+            </button>
+            <span class="topbar-title">Agent Workspace</span>
+          </div>
+          <div class="search topbar-search" role="search">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span>Search chats…</span>
+            <kbd>Ctrl K</kbd>
+          </div>
+          <div class="topbar-right">
+            <button class="icon-btn" type="button" aria-label="Toggle theme">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </button>
+            <span class="avatar" aria-hidden="true">A</span>
+            <button class="icon-btn" type="button" data-toggle="right" aria-label="Toggle right panel" aria-controls="a-right" aria-expanded="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="workspace">
+          <aside class="col col-left" id="a-left" aria-label="Left sidebar">
+            <div class="always side-body">
+              <button class="btn btn--primary" type="button">+ New chat</button>
+              <div class="search" role="search">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <span>Search chats…</span>
+              </div>
+              <div>
+                <div class="section-label">Projects</div>
+                <div class="nav-list">
+                  <button class="nav-item" type="button">▸ Work</button>
+                  <button class="nav-item" type="button">▸ Personal</button>
+                </div>
+              </div>
+              <div>
+                <div class="section-label">Chats</div>
+                <div class="nav-list">
+                  <button class="nav-item is-active" type="button">Trip planning</button>
+                  <div class="nav-sub">Today</div>
+                  <button class="nav-item" type="button">Bug triage</button>
+                  <div class="nav-sub">Yesterday</div>
+                  <button class="nav-item" type="button">Weekly notes</button>
+                  <div class="nav-sub">Yesterday</div>
+                </div>
+              </div>
+              <div class="side-foot">
+                <span class="pill">Local · Ollama</span>
+                <span class="avatar" aria-hidden="true">A</span>
+              </div>
+            </div>
+          </aside>
+
+          <main class="col col-main">
+            <div class="thread">
+              <div class="thread-head">
+                <span class="thread-title">Chat: Trip planning</span>
+                <button class="btn btn--sm btn--ghost" type="button">Rename</button>
+                <button class="btn btn--sm btn--ghost" type="button" aria-label="Chat actions">⋮</button>
+              </div>
+              <div class="thread-meta">Agent: Planner · Model: llama3</div>
+              <div class="messages">
+                <div class="msg msg--user">
+                  <div class="msg-meta"><span>You · 12:01</span></div>
+                  <div class="msg-body">Plan a 3-day trip to Chiang Mai</div>
+                </div>
+                <div class="msg msg--assistant">
+                  <div class="msg-meta">
+                    <span>Assistant · 12:01</span>
+                    <span class="msg-actions">
+                      <button class="btn btn--sm btn--ghost" type="button">Copy</button>
+                      <button class="btn btn--sm btn--ghost" type="button" aria-label="Message actions">⋮</button>
+                    </span>
+                  </div>
+                  <div class="msg-body">Day 1: old town, temples, night market…<span class="cursor" aria-hidden="true"></span></div>
+                  <div class="row" style="margin-top:8px">
+                    <button class="btn btn--sm" type="button">■ Stop</button>
+                  </div>
+                </div>
+              </div>
+              <div class="composer-wrap">
+                <div class="composer">
+                  <div class="composer-hint">Message… (Shift+Enter = newline)</div>
+                  <div class="composer-row">
+                    <button class="chip" type="button">+</button>
+                    <button class="chip" type="button">Agent ▾</button>
+                    <button class="chip" type="button">Model ▾</button>
+                    <span class="spacer"></span>
+                    <button class="btn btn--primary" type="button">Send ➤</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+
+          <aside class="col col-right" id="a-right" aria-label="Right inspector">
+            <div class="always inspector-body">
+              <div class="row">
+                <span class="rail-title">AGENT Planner</span>
+                <button class="btn btn--sm btn--ghost" type="button">Edit</button>
+              </div>
+              <div>
+                <div class="field-label">Model</div>
+                <div class="field-value">llama3</div>
+              </div>
+              <div>
+                <div class="field-label">Prompt</div>
+                <div class="prompt-box">You are a helpful planner…</div>
+              </div>
+              <div>
+                <div class="field-label">Tools</div>
+                <div class="check-list">
+                  <label><input type="checkbox" checked /> web</label>
+                  <label><input type="checkbox" /> calc</label>
+                </div>
+              </div>
+              <button class="btn" type="button">Open agent</button>
+              <div class="divider"></div>
+              <div>
+                <div class="section-label">Attachments</div>
+                <div class="row" style="margin-top:6px"><span class="chip">file.pdf ×</span></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <span>◧ PanelLeft = lucide rectangle with left divider</span>
+      <span>◨ PanelRight = lucide rectangle with right divider</span>
+      <span>กดแล้วปุ่มต้องอยู่ x, y เดิม</span>
+    </div>
+  </section>
+
+  <!-- ============ B. HEADERLESS + FIXED RAILS ============ -->
+  <section id="headerless" class="demo" aria-labelledby="title-b">
+    <div class="demo-head">
+      <div>
+        <h2 id="title-b">B. Headerless — side panels collapse to fixed edge rails</h2>
+        <p>ไม่มี global top bar · PanelLeft อยู่ซ้ายสุดบนของ column ซ้าย · PanelRight อยู่ขวาสุดบนของ column ขวา</p>
+      </div>
+      <div class="probe" id="probe-b" aria-live="polite">measuring…</div>
+    </div>
+    <div class="frame">
+      <div class="app app--rails" id="app-b" data-left="open" data-right="open">
+        <aside class="col col-left" id="b-left" aria-label="Left sidebar">
+          <div class="rail-head">
+            <button class="icon-btn" type="button" data-toggle="left" aria-label="Toggle left sidebar" aria-controls="b-left" aria-expanded="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+            </button>
+            <span class="rail-title hide-collapsed">Agent Workspace</span>
+          </div>
+          <div class="side-body hide-collapsed">
+            <button class="btn btn--primary" type="button">+ New chat</button>
+            <div class="search" role="search">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span>Search chats…</span>
+            </div>
+            <div>
+              <div class="section-label">Projects</div>
+              <div class="nav-list">
+                <button class="nav-item" type="button">▸ Work</button>
+                <button class="nav-item" type="button">▸ Personal</button>
+              </div>
+            </div>
+            <div>
+              <div class="section-label">Chats</div>
+              <div class="nav-list">
+                <button class="nav-item is-active" type="button">Trip planning</button>
+                <div class="nav-sub">Today</div>
+                <button class="nav-item" type="button">Bug triage</button>
+                <div class="nav-sub">Yesterday</div>
+                <button class="nav-item" type="button">Weekly notes</button>
+                <div class="nav-sub">Yesterday</div>
+              </div>
+            </div>
+            <div class="side-foot">
+              <span class="pill">Local · Ollama</span>
+              <span class="avatar" aria-hidden="true">A</span>
+            </div>
+          </div>
+        </aside>
+
+        <main class="col col-main">
+          <div class="thread">
+            <div class="thread-head">
+              <span class="thread-title">Chat: Trip planning</span>
+              <button class="btn btn--sm btn--ghost" type="button">Rename</button>
+              <button class="btn btn--sm btn--ghost" type="button" aria-label="Chat actions">⋮</button>
+            </div>
+            <div class="thread-meta">Agent: Planner · Model: llama3</div>
+            <div class="messages">
+              <div class="msg msg--user">
+                <div class="msg-meta"><span>You · 12:01</span></div>
+                <div class="msg-body">Plan a 3-day trip to Chiang Mai</div>
+              </div>
+              <div class="msg msg--assistant">
+                <div class="msg-meta">
+                  <span>Assistant · 12:01</span>
+                  <span class="msg-actions">
+                    <button class="btn btn--sm btn--ghost" type="button">Copy</button>
+                    <button class="btn btn--sm btn--ghost" type="button" aria-label="Message actions">⋮</button>
+                  </span>
+                </div>
+                <div class="msg-body">Day 1: old town, temples, night market…<span class="cursor" aria-hidden="true"></span></div>
+                <div class="row" style="margin-top:8px">
+                  <button class="btn btn--sm" type="button">■ Stop</button>
+                </div>
+              </div>
+            </div>
+            <div class="composer-wrap">
+              <div class="composer">
+                <div class="composer-hint">Message… (Shift+Enter = newline)</div>
+                <div class="composer-row">
+                  <button class="chip" type="button">+</button>
+                  <button class="chip" type="button">Agent ▾</button>
+                  <button class="chip" type="button">Model ▾</button>
+                  <span class="spacer"></span>
+                  <button class="btn btn--primary" type="button">Send ➤</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <aside class="col col-right" id="b-right" aria-label="Right inspector">
+          <div class="rail-head rail-head--right">
+            <span class="rail-title hide-collapsed">AGENT Planner</span>
+            <button class="btn btn--sm btn--ghost hide-collapsed" type="button">Edit</button>
+            <button class="icon-btn" type="button" data-toggle="right" aria-label="Toggle right panel" aria-controls="b-right" aria-expanded="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>
+            </button>
+          </div>
+          <div class="inspector-body hide-collapsed">
+            <div>
+              <div class="field-label">Model</div>
+              <div class="field-value">llama3</div>
+            </div>
+            <div>
+              <div class="field-label">Prompt</div>
+              <div class="prompt-box">You are a helpful planner…</div>
+            </div>
+            <div>
+              <div class="field-label">Tools</div>
+              <div class="check-list">
+                <label><input type="checkbox" checked /> web</label>
+                <label><input type="checkbox" /> calc</label>
+              </div>
+            </div>
+            <button class="btn" type="button">Open agent</button>
+            <div class="divider"></div>
+            <div>
+              <div class="section-label">Attachments</div>
+              <div class="row" style="margin-top:6px"><span class="chip">file.pdf ×</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div class="legend">
+      <span>ยุบแล้วเหลือ rail 48px ติดขอบจอ — ปุ่ม ◧ / ◨ อยู่ตำแหน่งเดิมทุก state</span>
+      <span>ไม่มี header พาดเต็ม; sidebar/inspector ถือ control ของตัวเอง</span>
+    </div>
+  </section>
+
+  <p class="hint-note">
+    Probe วัดจาก <code>getBoundingClientRect()</code> เทียบกับกรอบ <code>.app</code>:
+    <code>x</code> และ <code>y</code> ของปุ่มต้องเท่าเดิม (Δ0,0) ทั้งตอนเปิดและยุบ
+    ถ้าตัวเลขเปลี่ยน แปลว่าปุ่มถูกวางไว้ใน container ที่ความกว้างเปลี่ยนตาม panel
+    หรือถูก render ใหม่/สลับลำดับ — ผิดกฎ <code>PanelLeft</code> / <code>PanelRight</code>
+  </p>
+
+  <script>
+    (function () {
+      function relRect(btn, app) {
+        var b = btn.getBoundingClientRect();
+        var a = app.getBoundingClientRect();
+        return {
+          x: Math.round(b.left - a.left),
+          y: Math.round(b.top - a.top)
+        };
+      }
+
+      document.querySelectorAll(".app").forEach(function (app) {
+        var probe = document.getElementById(app.id === "app-a" ? "probe-a" : "probe-b");
+        var buttons = Array.prototype.slice.call(app.querySelectorAll("[data-toggle]"));
+        var initial = {};
+
+        function update() {
+          var parts = buttons.map(function (btn) {
+            var side = btn.getAttribute("data-toggle");
+            var label = side === "left" ? "PanelLeft" : "PanelRight";
+            var cur = relRect(btn, app);
+            var init = initial[side];
+            var dx = cur.x - init.x;
+            var dy = cur.y - init.y;
+            return label + ": x=" + cur.x + ", y=" + cur.y + " (Δ" + dx + "," + dy + ")";
+          });
+          probe.textContent = parts.join(" · ");
+        }
+
+        function toggle(btn) {
+          var side = btn.getAttribute("data-toggle");
+          var key = side === "left" ? "left" : "right";
+          var isOpen = app.getAttribute("data-" + key) !== "closed";
+          app.setAttribute("data-" + key, isOpen ? "closed" : "open");
+          btn.setAttribute("aria-expanded", String(!isOpen));
+          requestAnimationFrame(update);
+        }
+
+        buttons.forEach(function (btn) {
+          var side = btn.getAttribute("data-toggle");
+          initial[side] = relRect(btn, app);
+          btn.addEventListener("click", function () { toggle(btn); });
+        });
+
+        update();
+        window.addEventListener("resize", update);
+      });
+    })();
+  </script>
+</body>
+</html>
